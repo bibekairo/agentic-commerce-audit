@@ -23,6 +23,8 @@ A shopper wants headphones under $150 with a microphone that works over a cable.
 
 These are input snapshots. No assistant was queried for this demo. Discovery, indexing, eligibility and recommendation are separate questions.
 
+**[Field test — a half inch changes the answer](research/README.md#a-half-inch-changes-the-answer)** · A real shopper wanted to know whether a coffee maker would fit under a cabinet. Four extracts from three sites yielded three distinct answers for the same clearance.
+
 ## Use it in a chat
 
 1. Open [SKILL.md](SKILL.md) and download or copy it into a chat that can work with files or web pages.

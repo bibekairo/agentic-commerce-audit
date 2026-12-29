@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from http.client import HTTPMessage
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
 from product_audit.checks import gtin_ok
 from product_audit.engine import audit, outcome, question, source
@@ -82,6 +82,22 @@ class Cases(Temp):
     def test_intrinsic_conflict(self):
         d = facts({"description": "Wired mic: yes. Wired mic: no."})
         self.assertEqual(outcome(question("wired_mic", "Mic?", "eq", "yes"), d)["state"], "Conflict")
+
+    def test_alternate_measurement_typography(self):
+        for text in ('13.1""H closed (16.5""H when open)', "Height (with lid open): 41.91 cm",
+                     'The height with handle open is 16.5".'):
+            self.assertEqual(values({"description":text}, "open_height"), ["419.1 mm"])
+
+    def test_ambiguous_clearance(self):
+        for text in ("Open height: 12 in – 17 in.", "About 12 inches with handle open",
+                     "Height with lid open: 13 in?", "12 to 17 in with lid open"):
+            self.assertEqual(values({"description":text}, "open_height"), [])
+
+    def test_conditional_mic_support(self):
+        for text in ("The mic works when wired only if you buy an adapter.",
+                     "The mic works when wired with an optional accessory.",
+                     "The mic works in wired mode, provided you use a special cable."):
+            self.assertEqual(values({"description":text}, "wired_mic"), [])
 
     def test_currency_boundaries(self):
         q = question("price", "Budget", "lt", "150 USD")

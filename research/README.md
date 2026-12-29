@@ -23,6 +23,19 @@ python3 audit.py examples/coffee.json --clearance "18 in"
 
 Expected values are 419.1 mm for the open brewer, 381 mm for the first space and 457.2 mm for the second. This checks vertical clearance only. A pass says nothing about room for fingers, rear clearance, or steam.
 
+### A half inch changes the answer
+
+We ran the same numeric check on four short public excerpts, one at a time. Each column asks whether the open height is at most the stated clearance. We used the text of the measurements, without prices or other page content. These are local parser results, not answers from live shopping agents.
+
+| Source excerpt | Open height found | 15 in | 16.25 in | 18 in |
+| --- | ---: | --- | --- | --- |
+| [Keurig · dimensions table](https://mgmt-prod-gcp.keurig.com/p/K-Elite-Single-Serve-Coffee-Maker) | Unknown | Unknown | Unknown | Unknown |
+| [Keurig · expanded specs](https://mgmt-prod-gcp.keurig.com/p/K-Elite-Single-Serve-Coffee-Maker) | 16.5 in | Fails | Fails | Meets |
+| [Target · Brushed Slate FAQ](https://www.target.com/p/-/A-53205836) | 16.5 in | Fails | Fails | Meets |
+| [Best Buy · older Keurig Care reply for Brushed Gold](https://www.bestbuy.com/site/questions/keurig-k-elite-single-serve-k-cup-pod-coffee-maker-brushed-gold/6326259/question/66f30c98-b911-343d-9af7-423ab6431fdf) | 16 in | Fails | Meets | Meets |
+
+A shopper actually asked the cabinet question on Best Buy. The finishes and publication dates differ, so treating the last two records as interchangeable would be a mistake. The comparison shows why a merchant should verify the exact model and source before answering a borderline case. In development, the Target measurement exposed a parsing failure caused by doubled inch marks. A regression test now covers that formatting.
+
 For a second real-world example, [Sony's WH-1000XM5 guide](https://helpguide.sony.net/mdr/wh1000xm5/v1/en/contents/TP1000534744.html) describes using the **phone's** mic during a call with the supplied cable. Seeing both a microphone and a cable in a specification list cannot settle the question. The Signal 40 demo uses a fictional brand and fabricated listing data to isolate that issue.
 
 ## Run a controlled experiment

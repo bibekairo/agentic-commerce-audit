@@ -11,11 +11,13 @@ UNITS_MM = {"mm": 1, "mmt": 1, "cm": 10, "cmt": 10, "in": 25.4,
 MEASURE = r'(?<![\w.,\-])(\d{1,5}(?:\.\d{1,4})?)\s*(inches\b|inch\b|in\b|cm\b|mm\b|ft\b|["”])'
 OPEN = r'(?:(?:the )?(?:lid|handle|bale|lever)\s+(?:fully )?(?:open|raised)|open(?:ed)?\b)'
 HEIGHT = [
-    re.compile(MEASURE + r"\s*(?:high|tall|h\b|of clearance)?\s*(?:when |with |while )?" + OPEN, re.I),
-    re.compile(r"(?:height (?:when |with )?" + OPEN + r"|(?:open|operating) height|"
-               r"(?:with |when )" + OPEN + r")\s*[,.:=–-]?\s*(?:(?:it |is |measures |height |requires |needs )+)?"
+    re.compile(MEASURE + r'\s*(?:high|tall|h\b|of clearance)?\s*(?:when |with |while )?' + OPEN, re.I),
+    re.compile(r"(?:height\s*\(?(?:when |with )?" + OPEN + r"|(?:open|operating) height|"
+               r"(?:with |when )" + OPEN + r")\)?\s*[,.:=–-]?\s*(?:(?:it |is |measures |height |requires |needs )+)?"
                + MEASURE, re.I),
 ]
+RANGE = re.compile(r"\s*(?:[-–—]|to\b|through\b|or\b)\s*\d", re.I)
+CONDITIONAL = re.compile(r"^[,: ]*(?:only\b|if\b|with\b|when\b|provided\b|unless\b|except\b|via\b|using\b|\?)", re.I)
 MIC_NEG = re.compile(
     r"\b(?:mic(?:rophone)? (?:only works|works only|is only available) (?:over |via |on |in |with )?bluetooth"
     r"|(?:mic|microphone) (?:is )?(?:not (?:available|supported)|disabled|unavailable|does(?:n't| not) work) "
@@ -102,11 +104,14 @@ def extract(row, channel, copy="", offer_id=None):
         if not isinstance(s, str):
             return
         for part in s.splitlines():
-            part = tidy(part)
+            part = tidy(part).replace('""', '"')
             for pattern in HEIGHT:
                 for hit in pattern.finditer(part):
-                    if re.search(r"\b(?:not|less than|under|over|up to|at least|about|approx)\s*$",
-                                 part[max(0, hit.start()-14):hit.start()], re.I):
+                    before, after = part[max(0, hit.start()-28):hit.start()], part[hit.end():hit.end()+32]
+                    if (re.search(r"\b(?:not|less than|under|over|up to|at least|about|approx)\s*$",
+                                  before, re.I)
+                            or RANGE.search(after) or re.match(r"\s*\?", after)
+                            or re.search(r"\d\s*(?:in|cm|mm|inches|ft)?\s*(?:[-–—]|to)\s*$", before, re.I)):
                         continue
                     add("open_height", mm(hit[1], hit[2]), where, hit[0])
             for pattern, answer in [(MIC_NEG, "no"), (MIC_POS, "yes")]:
@@ -114,7 +119,7 @@ def extract(row, channel, copy="", offer_id=None):
                     if re.search(r"(?:does|if|whether|know if|the fact that)\s+(?:the )?$",
                                  part[max(0, hit.start()-20):hit.start()], re.I):
                         continue
-                    if "?" not in part[hit.end():hit.end()+3]:
+                    if not CONDITIONAL.search(part[hit.end():hit.end()+35]):
                         add("wired_mic", answer, where, hit[0])
 
     if channel == "copy":

@@ -29,3 +29,21 @@ jobs:
           python3 audit.py "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/examples/headphones.html" -o fetched.json
           python3 audit.py examples/headphones.html -o local.json
           diff local.json fetched.json
+      - name: Check the published ZIP against the checkout
+        if: github.event_name == 'push'
+        run: |
+          curl --fail --location --retry 2 --max-time 45 "https://github.com/$GITHUB_REPOSITORY/archive/$GITHUB_SHA.zip" -o "$RUNNER_TEMP/audit.zip"
+          python3 - <<'PY'
+          import os
+          import pathlib
+          import subprocess
+          import zipfile
+          with zipfile.ZipFile(os.environ["RUNNER_TEMP"] + "/audit.zip") as z:
+              assert z.testzip() is None
+              root = z.namelist()[0].split("/")[0] + "/"
+              files = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+              for path in files:
+                  if z.read(root + path) != pathlib.Path(path).read_bytes():
+                      raise SystemExit("Mismatched file: " + path)
+              print(len(files), "tracked files verified in the public archive.")
+          PY
