@@ -1,0 +1,121 @@
+{
+  "openai": {
+    "name": "ChatGPT",
+    "label": "OpenAI discovery feed",
+    "reviewed": "2026-12-29",
+    "scope": "Stable OpenAI file uploads for US discovery. Web and other retail sources can also inform ChatGPT.",
+    "basic": [
+      "item_id",
+      "title",
+      "description",
+      "url",
+      "brand",
+      "seller_name",
+      "image_url",
+      "price",
+      "availability",
+      "target_countries"
+    ],
+    "action": "Put the verified fact in the variant description. Raw lists of FAQs and reviews are outside this upload format.",
+    "sources": [
+      [
+        "OpenAI · Stable product feed schema",
+        "https://developers.openai.com/commerce/specs/file-upload/products"
+      ],
+      [
+        "OpenAI · How feeds work",
+        "https://developers.openai.com/commerce/guides/submit-product-feeds"
+      ]
+    ]
+  },
+  "google": {
+    "name": "Google AI Mode",
+    "label": "Merchant Center",
+    "reviewed": "2026-12-29",
+    "scope": "Selected Merchant Center fields and product page markup. Additional country and category rules may apply.",
+    "basic": [
+      "id",
+      "title",
+      "description",
+      "link",
+      "image_link",
+      "price",
+      "availability"
+    ],
+    "action": "Add the fact to a relevant product detail or a factual question_and_answer pair. Skip duplicates already in other attributes or submitted documents.",
+    "sources": [
+      [
+        "Google · Product data specification",
+        "https://support.google.com/merchants/answer/7052112?hl=en"
+      ],
+      [
+        "Google · Conversational attributes",
+        "https://support.google.com/merchants/answer/17085370"
+      ],
+      [
+        "Google · FAQ rules",
+        "https://support.google.com/merchants/answer/17085211"
+      ],
+      [
+        "Google · Product variants",
+        "https://developers.google.com/search/docs/appearance/structured-data/product-variants"
+      ],
+      [
+        "Google · Titles",
+        "https://support.google.com/merchants/answer/6324415?hl=en"
+      ]
+    ]
+  },
+  "muse": {
+    "name": "Meta Muse",
+    "label": "Connected catalog",
+    "reviewed": "2026-12-29",
+    "scope": "A supplied catalog export and the public page. Muse can browse stores. The priority of these paths is unknown.",
+    "basic": [
+      "sku",
+      "title",
+      "description",
+      "image",
+      "price",
+      "stock"
+    ],
+    "action": "Check the product description mapped to the connected catalog and the web page. Verify variant options and stock in the merchant channel.",
+    "sources": [
+      [
+        "Meta · Shopping with Muse",
+        "https://ai.meta.com/muse/shopping/"
+      ],
+      [
+        "Shopify · Muse discovery",
+        "https://www.shopify.com/enterprise/blog/muse-shop-pay"
+      ],
+      [
+        "Shopify · Catalog field mapping",
+        "https://help.shopify.com/en/manual/shopify-catalog/mapping"
+      ],
+      [
+        "commercetools · Partner guidance",
+        "https://commercetools.com/blog/meta-muse-for-merchants-questions-answered"
+      ]
+    ]
+  },
+  "instinct": {
+    "name": "Instinct",
+    "label": "Amazon listing · US",
+    "reviewed": "2026-12-29",
+    "scope": "One documented US route through Alexa for Shopping. The checks below are local listing checks. Amazon controls the actual response.",
+    "basic": [
+      "asin",
+      "title",
+      "price",
+      "stock"
+    ],
+    "action": "Check the exact child ASIN, product details and bullets on Amazon. A change on your own site may leave this listing unchanged.",
+    "sources": [
+      [
+        "Amazon · Instinct and Alexa for Shopping",
+        "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "S40-NV",
+  "title": "Signal 40 Headphones",
+  "description": "Navy over-ear headphones with a built-in microphone, Bluetooth and a 3.5 mm cable.",
+  "link": "https://shop.example/s40/navy",
+  "image_link": "https://shop.example/s40.jpg",
+  "price": "149.00 USD",
+  "availability": "in_stock",
+  "brand": "Pine Audio",
+  "color": "Navy",
+  "question_and_answer": [
+    {
+      "question": "Can I use the microphone with the audio cable?",
+      "answer": "The microphone works only over Bluetooth."
+    }
+  ]
+}

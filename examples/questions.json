@@ -1,0 +1,14 @@
+[
+  {
+    "prompt": "Is this variant navy?",
+    "field": "color",
+    "op": "eq",
+    "value": "Navy"
+  },
+  {
+    "prompt": "Is the return window at least 30 days?",
+    "field": "return_days",
+    "op": "gte",
+    "value": 30
+  }
+]

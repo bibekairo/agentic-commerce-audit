@@ -1,0 +1,12 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "K-Elite coffee maker",
+  "brand": "Keurig",
+  "description": "13.1” High x 9.9” Wide x 12.7” Deep (16.5” High with bale open).",
+  "height": {
+    "@type": "QuantitativeValue",
+    "value": 13.1,
+    "unitCode": "INH"
+  }
+}
