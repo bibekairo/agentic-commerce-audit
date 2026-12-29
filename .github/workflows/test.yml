@@ -1,0 +1,31 @@
+name: Audit checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Test evidence and matching rules
+        run: python3 -m unittest discover -s tests -v
+      - name: Check reproducible report and sample commands
+        run: |
+          python3 audit.py --demo | diff - examples/report.md
+          python3 audit.py --demo -o report.html
+          python3 audit.py examples/coffee.json --clearance "15 in" -o coffee.json
+          python3 research/study.py prepare private/study
+      - name: Verify public HTTPS reader on this commit's own fixture
+        if: github.event_name == 'push'
+        run: |
+          python3 audit.py "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/examples/headphones.html" -o fetched.json
+          python3 audit.py examples/headphones.html -o local.json
+          diff local.json fetched.json
